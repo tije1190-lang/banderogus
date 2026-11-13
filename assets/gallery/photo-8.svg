@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f296b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <circle cx="400" cy="220" r="44" fill="none" stroke="#93c5fd" stroke-width="3" opacity="0.7"/>
+  <rect x="368" y="196" width="64" height="48" rx="8" fill="none" stroke="#eab308" stroke-width="3"/>
+  <circle cx="400" cy="220" r="10" fill="none" stroke="#eab308" stroke-width="3"/>
+  <text x="400" y="305" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#e2e8f0">Фото 8</text>
+  <text x="400" y="338" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#93c5fd">Життя компанії (заглушка)</text>
+</svg>
