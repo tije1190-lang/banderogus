@@ -90,6 +90,33 @@
     .slider-controls {
         align-self: flex-end;
     }
+
+    .photo-modal-window {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .photo-modal-media {
+        min-height: 210px;
+        max-height: 250px;
+    }
+
+    .photo-modal-media img {
+        max-height: 250px;
+    }
+
+    .photo-modal-body {
+        padding: 20px 20px 24px;
+        justify-content: flex-start;
+    }
+
+    .photo-modal-nav {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
 }
 
 @media (max-width: 992px) {
