@@ -9,16 +9,22 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/sections.css">
     <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-theme");
+        }
+    </script>
 
     <!-- ================= ШАПКА ================= -->
     <header class="header" id="mainHeader">
         <div class="header-container">
             <a href="#" class="logo">
-                <img src="assets/2.jpg" alt="Ген Надії">
+                <img src="assets/logos/logo-main.webp" alt="Ген Надії">
                 <span>ГЕН НАДІЇ</span>
             </a>
 
@@ -31,6 +37,8 @@
             </nav>
 
             <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Увімкнути чорну тему"
+                    title="Перемкнути тему">🌙</button>
                 <a href="#" class="header-button" id="headerJoin">Долучитися →</a>
                 <button class="burger-btn" id="burgerBtn" type="button" aria-label="Відкрити меню"
                     aria-expanded="false">
@@ -43,9 +51,10 @@
     </header>
 
     <!-- ================= ГОЛОВНИЙ ЕКРАН ================= -->
-    <section class="hero">
+    <section class="hero" id="hero">
+        <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
         <div class="hero-content">
-            <img src="assets/2.jpg" alt="Ген Надії" class="hero-logo">
+            <img src="assets/logos/logo-main.webp" alt="Ген Надії" class="hero-logo">
             <h1>Курси «Ген Надії»</h1>
             <p class="hero-description">
                 Курси аніматорів «Ген надії» — це спеціалізований навчальний проєкт із підготовки молодих людей до
@@ -125,7 +134,7 @@
                     data-description="Координаторка навчальних модулів та духовного супроводу учасників. Допомагає майбутнім аніматорам розкрити власні таланти, налагодити щирий контакт із дітьми та впевнено працювати в команді.">
                     <div class="person-photo" tabindex="0" role="button"
                         aria-label="Відкрити деталі учасника команди 1">
-                        <img src="assets/наша команда.jpg" alt="Учасник команди «Ген Надії»">
+                        <img src="assets/team/team-1.webp" alt="Учасник команди «Ген Надії»">
                     </div>
                     <h3>Ім'я та прізвище</h3>
                     <p class="person-role">Роль у проєкті</p>
@@ -136,7 +145,7 @@
                     data-description="Духовний наставник і викладач курсу «Ген Надії». Проводить формаційні зустрічі, ділиться досвідом пастирського служіння молоді та підтримує спільноту на всіх етапах підготовки до таборів.">
                     <div class="person-photo" tabindex="0" role="button"
                         aria-label="Відкрити деталі учасника команди 2">
-                        <img src="assets/наша команда (2).jpg" alt="Учасник команди «Ген Надії»">
+                        <img src="assets/team/team-2.webp" alt="Учасник команди «Ген Надії»">
                     </div>
                     <h3>Ім'я та прізвище</h3>
                     <p class="person-role">Роль у проєкті</p>
@@ -147,7 +156,7 @@
                     data-description="Відповідальний за практичну підготовку, командні ігри та організацію таборових активностей. Навчає аніматорів креативності, взаємодії в групі та створенню безпечної атмосфери для дітей.">
                     <div class="person-photo" tabindex="0" role="button"
                         aria-label="Відкрити деталі учасника команди 3">
-                        <img src="assets/наша команда (3).jpg" alt="Учасник команди «Ген Надії»">
+                        <img src="assets/team/team-3.webp" alt="Учасник команди «Ген Надії»">
                     </div>
                     <h3>Ім'я та прізвище</h3>
                     <p class="person-role">Роль у проєкті</p>
@@ -166,7 +175,7 @@
             <div class="alumni-grid">
                 <div class="person-card reveal delay-1">
                     <div class="person-photo">
-                        <img src="assets/Наші випусники-1.jpg" alt="Випускник курсів «Ген Надії»">
+                        <img src="assets/alumni/alumni-1.webp" alt="Випускник курсів «Ген Надії»">
                     </div>
                     <h3>Ім'я випускника</h3>
                     <p class="person-role">Випуск / рік</p>
@@ -175,7 +184,7 @@
 
                 <div class="person-card reveal delay-2">
                     <div class="person-photo">
-                        <img src="assets/Наші випусники-3.jpg" alt="Випускник курсів «Ген Надії»">
+                        <img src="assets/alumni/alumni-2.webp" alt="Випускник курсів «Ген Надії»">
                     </div>
                     <h3>Ім'я випускника</h3>
                     <p class="person-role">Випуск / рік</p>
@@ -208,7 +217,7 @@
                             data-description="Перші спільні моменти навчання, знайомства та підготовки до служіння в дитячих християнських таборах. Учасники діляться очікуваннями, знаходять нових друзів та формують єдину команду.">
                             <div class="slide-photo" tabindex="0" role="button"
                                 aria-label="Відкрити деталі: Подія або зустріч 1">
-                                <img src="assets/IMG_4220.jpeg" alt="Життя компанії — фото 1">
+                                <img src="assets/gallery/event-1.webp" alt="Життя компанії — фото 1">
                             </div>
                             <p class="slide-caption">Подія або зустріч 1</p>
                         </div>
@@ -216,7 +225,7 @@
                             data-description="Командне фото учасників курсу «Ген Надії» після насиченого навчального дня. Жива атмосфера підтримки, радості та спільного прагнення дарувати дітям світло віри й надії.">
                             <div class="slide-photo" tabindex="0" role="button"
                                 aria-label="Відкрити деталі: Подія або зустріч 2">
-                                <img src="assets/IMG_4357.webp" alt="Життя компанії — фото 2">
+                                <img src="assets/gallery/event-2.webp" alt="Життя компанії — фото 2">
                             </div>
                             <p class="slide-caption">Подія або зустріч 2</p>
                         </div>
@@ -224,7 +233,7 @@
                             data-description="Навчальна сесія, присвячена віковим особливостям дітей, безпечному спілкуванню та розумінню емоційних потреб дитини. Майбутні аніматори розбирають реальні ситуації з таборової практики.">
                             <div class="slide-photo" tabindex="0" role="button"
                                 aria-label="Відкрити деталі: Подія або зустріч 3">
-                                <img src="assets/IMG_4391.jpeg" alt="Життя компанії — фото 3">
+                                <img src="assets/gallery/event-3.webp" alt="Життя компанії — фото 3">
                             </div>
                             <p class="slide-caption">Подія або зустріч 3</p>
                         </div>
@@ -232,7 +241,7 @@
                             data-description="Духовна настанова та відкрита розмова про місію аніматора у християнському таборі. Особлива увага приділяється молитві, особистому прикладу та вмінню бути поруч із дитиною.">
                             <div class="slide-photo" tabindex="0" role="button"
                                 aria-label="Відкрити деталі: Подія або зустріч 4">
-                                <img src="assets/IMG_4448.jpeg" alt="Життя компанії — фото 4">
+                                <img src="assets/gallery/event-4.webp" alt="Життя компанії — фото 4">
                             </div>
                             <p class="slide-caption">Подія або зустріч 4</p>
                         </div>
@@ -240,7 +249,7 @@
                             data-description="Практичні заняття та командні ігри для розвитку лідерських якостей. Учасники вчаться організовувати активності, об'єднувати групу та підтримувати позитивний настрій.">
                             <div class="slide-photo" tabindex="0" role="button"
                                 aria-label="Відкрити деталі: Подія або зустріч 5">
-                                <img src="assets/IMG_4540.jpeg" alt="Життя компанії — фото 5">
+                                <img src="assets/gallery/event-5.webp" alt="Життя компанії — фото 5">
                             </div>
                             <p class="slide-caption">Подія або зустріч 5</p>
                         </div>
@@ -248,7 +257,7 @@
                             data-description="Творчі майстер-класи та підготовка вечірніх таборових програм. Спільна робота над сценаріями, інтерактивними завданнями та декораціями для дитячих заходів.">
                             <div class="slide-photo" tabindex="0" role="button"
                                 aria-label="Відкрити деталі: Подія або зустріч 6">
-                                <img src="assets/IMG_4546.jpeg" alt="Життя компанії — фото 6">
+                                <img src="assets/gallery/event-6.webp" alt="Життя компанії — фото 6">
                             </div>
                             <p class="slide-caption">Подія або зустріч 6</p>
                         </div>
@@ -256,7 +265,7 @@
                             data-description="Робота в малих групах та обговорення викликів, із якими стикаються волонтери. Досвідчені наставники діляться порадами, а новачки отримують впевненість у власних силах.">
                             <div class="slide-photo" tabindex="0" role="button"
                                 aria-label="Відкрити деталі: Подія або зустріч 7">
-                                <img src="assets/IMG_4547.jpeg" alt="Життя компанії — фото 7">
+                                <img src="assets/gallery/event-7.webp" alt="Життя компанії — фото 7">
                             </div>
                             <p class="slide-caption">Подія або зустріч 7</p>
                         </div>
@@ -264,7 +273,7 @@
                             data-description="Спільна молитва, щире спілкування та дружня атмосфера на курсах. Саме такі миті допомагають відчути глибину покликання та силу християнської спільноти.">
                             <div class="slide-photo" tabindex="0" role="button"
                                 aria-label="Відкрити деталі: Подія або зустріч 8">
-                                <img src="assets/IMG_4564.jpeg" alt="Життя компанії — фото 8">
+                                <img src="assets/gallery/event-8.webp" alt="Життя компанії — фото 8">
                             </div>
                             <p class="slide-caption">Подія або зустріч 8</p>
                         </div>
@@ -272,7 +281,7 @@
                             data-description="Інтерактивні тренінги та моделювання таборових ситуацій. Учасники тренуються швидко реагувати, вирішувати конфлікти та тримати увагу дитячої аудиторії.">
                             <div class="slide-photo" tabindex="0" role="button"
                                 aria-label="Відкрити деталі: Подія або зустріч 9">
-                                <img src="assets/IMG_4567.jpeg" alt="Життя компанії — фото 9">
+                                <img src="assets/gallery/event-9.webp" alt="Життя компанії — фото 9">
                             </div>
                             <p class="slide-caption">Подія або зустріч 9</p>
                         </div>
@@ -280,7 +289,7 @@
                             data-description="Завершення навчального етапу, теплі спогади та підбиття підсумків. Випускники курсу виходять із готовими інструментами й натхненням служити дітям у своїх громадах.">
                             <div class="slide-photo" tabindex="0" role="button"
                                 aria-label="Відкрити деталі: Подія або зустріч 10">
-                                <img src="assets/IMG_4581.jpeg" alt="Життя компанії — фото 10">
+                                <img src="assets/gallery/event-10.webp" alt="Життя компанії — фото 10">
                             </div>
                             <p class="slide-caption">Подія або зустріч 10</p>
                         </div>
@@ -328,12 +337,12 @@
 
             <div class="sponsor reveal delay-1">
                 <span>Комісія в справах молоді</span>
-                <img src="assets/1.jpg" alt="КМДЄ">
+                <img src="assets/logos/sponsor-kmde.webp" alt="КМДЄ">
             </div>
 
             <div class="sponsor reveal delay-2">
                 <span>Донецький Екзархат</span>
-                <img src="assets/3.jpg" alt="Донецький Екзархат">
+                <img src="assets/logos/sponsor-exarchate.webp" alt="Донецький Екзархат">
             </div>
         </div>
     </footer>
@@ -388,6 +397,7 @@
     <script src="js/modal.js" defer></script>
     <script src="js/navigation.js" defer></script>
     <script src="js/animations.js" defer></script>
+    <script src="js/hero-sparks.js" defer></script>
     <script src="js/slider.js" defer></script>
 
 </body>

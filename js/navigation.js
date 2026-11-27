@@ -29,5 +29,29 @@
             });
         });
     }
+
+    const themeToggle = document.getElementById("themeToggle");
+    const applyTheme = (theme) => {
+        const isDark = theme === "dark";
+        document.body.classList.toggle("dark-theme", isDark);
+        if (themeToggle) {
+            themeToggle.textContent = isDark ? "☀️" : "🌙";
+            themeToggle.setAttribute(
+                "aria-label",
+                isDark ? "Увімкнути світлу тему" : "Увімкнути чорну тему"
+            );
+        }
+    };
+
+    const savedTheme = localStorage.getItem("theme");
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = document.body.classList.contains("dark-theme") ? "light" : "dark";
+            localStorage.setItem("theme", nextTheme);
+            applyTheme(nextTheme);
+        });
+    }
 })();
 
